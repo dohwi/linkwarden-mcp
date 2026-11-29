@@ -1,0 +1,24 @@
+services:
+  linkwarden-mcp:
+    build: .
+    image: linkwarden-mcp:0.2.0
+    container_name: linkwarden-mcp
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LINKWARDEN_URL: http://linkwarden:3000
+      LINKWARDEN_PUBLIC_URL: https://bookmarks.example.com
+      MCP_PORT: "8000"
+    mem_limit: 256m
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

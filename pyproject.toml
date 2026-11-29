@@ -1,0 +1,47 @@
+[project]
+name = "linkwarden-mcp"
+version = "0.2.0"
+description = "Lightweight Streamable HTTP & stdio MCP server for self-hosted Linkwarden"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "dohwi" }]
+keywords = ["linkwarden", "mcp", "model-context-protocol", "bookmarks", "self-hosted", "ai-agent"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "mcp>=2,<3",
+  "httpx>=0.28,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/dohwi/linkwarden-mcp"
+Repository = "https://github.com/dohwi/linkwarden-mcp"
+Issues = "https://github.com/dohwi/linkwarden-mcp/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.24,<2",
+]
+
+[project.scripts]
+linkwarden-mcp = "linkwarden_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
