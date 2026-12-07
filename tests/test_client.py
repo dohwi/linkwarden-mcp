@@ -6,6 +6,7 @@ import json
 
 import httpx
 import pytest
+from mcp.client import Client
 
 from linkwarden_mcp.client import LinkwardenClient, LinkwardenError, Settings
 from linkwarden_mcp.http_app import build_http_app
@@ -18,6 +19,13 @@ def _make_settings() -> Settings:
         api_token="test-token",
         public_url="https://bookmarks.example.com",
     )
+
+
+@pytest.mark.asyncio
+async def test_initialize_exposes_bookmark_write_guidance():
+    async with Client(build_server(_make_settings()), mode="legacy") as session:
+        assert "entire tag list" in session.instructions
+        assert "untrusted" in session.instructions
 
 
 def _link(
