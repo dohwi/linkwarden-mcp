@@ -35,6 +35,10 @@ A lightweight, security-hardened **Model Context Protocol (MCP)** server for sel
 | `list_collections` | List all collections (`id`, `name`, `description`, `parent_id`, `link_count`). |
 | `list_tags` | List all tags across all pages (`id`, `name`, `link_count`). |
 
+## Agent skill
+
+The server also serves its usage guide as an [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (SEP-2640) skill: `skills/list` returns `skill://linkwarden/SKILL.md`, readable with `resources/read`. Source: `src/linkwarden_mcp/skill_data/linkwarden/SKILL.md`.
+
 ## Quick Start
 
 First, create a Linkwarden Access Token in **Linkwarden → Settings → Access Tokens**.
