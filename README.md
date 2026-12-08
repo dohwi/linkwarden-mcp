@@ -37,7 +37,7 @@ A lightweight, security-hardened **Model Context Protocol (MCP)** server for sel
 
 ## Agent skill
 
-The server also serves its usage guide as an [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (SEP-2640) skill: `skills/list` returns `skill://linkwarden/SKILL.md`, readable with `resources/read`. Source: `src/linkwarden_mcp/skills/linkwarden/SKILL.md`.
+The server also serves its usage guide as an [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview) (SEP-2640) skill: `skills/list` returns `skill://linkwarden/SKILL.md`, readable with `resources/read`. Source: `src/linkwarden_mcp/skill_data/linkwarden/SKILL.md`.
 
 ## Quick Start
 

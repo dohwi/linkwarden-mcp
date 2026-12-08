@@ -93,9 +93,13 @@ def _build(name: str, files: Mapping[str, str]) -> _Skill:
 
 
 def load_package_skills(package: str, names: Sequence[str]) -> dict[str, dict[str, str]]:
-    """Read `<package>/skills/<name>/**` text files shipped inside the wheel."""
+    """Read `<package>/skill_data/<name>/**` text files (`_MIME` extensions) shipped in the wheel.
+
+    Symlinks and dotfiles are skipped; bytes are decoded as UTF-8 without newline translation so
+    published digests match the files on disk.
+    """
     out: dict[str, dict[str, str]] = {}
-    root = pkg_resources.files(package).joinpath("skills")
+    root = pkg_resources.files(package).joinpath("skill_data")
     for name in names:
         files: dict[str, str] = {}
         stack = [(root.joinpath(name), "")]
@@ -103,10 +107,12 @@ def load_package_skills(package: str, names: Sequence[str]) -> dict[str, dict[st
             node, prefix = stack.pop()
             for child in node.iterdir():
                 rel = prefix + child.name
+                if child.name.startswith(".") or getattr(child, "is_symlink", lambda: False)():
+                    continue
                 if child.is_dir():
                     stack.append((child, rel + "/"))
-                elif child.is_file():
-                    files[rel] = child.read_text(encoding="utf-8")
+                elif child.is_file() and child.name[child.name.rfind(".") :] in _MIME:
+                    files[rel] = child.read_bytes().decode("utf-8")
         out[name] = files
     return out
 

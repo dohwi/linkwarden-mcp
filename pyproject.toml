@@ -43,7 +43,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"*" = ["skills/**/*.md"]
+"*" = ["skill_data/**/*.md", "skill_data/**/*.txt", "skill_data/**/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
